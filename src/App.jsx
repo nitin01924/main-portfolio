@@ -146,16 +146,42 @@ function CursorGlow() {
   const glow = useRef(null)
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !desktopPointer.matches) return undefined
+
+    const position = { x: -100, y: -100, targetX: -100, targetY: -100, scale: 1, targetScale: 1 }
+    let frame
+
+    const render = () => {
+      position.x += (position.targetX - position.x) * .16
+      position.y += (position.targetY - position.y) * .16
+      position.scale += (position.targetScale - position.scale) * .14
+      if (glow.current) {
+        glow.current.style.transform = `translate3d(${position.x - 50}px, ${position.y - 50}px, 0) scale(${position.scale})`
+      }
+      frame = requestAnimationFrame(render)
+    }
     const pointer = event => {
-      if (!glow.current) return
-      glow.current.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
-      glow.current.classList.add('is-visible')
+      position.targetX = event.clientX
+      position.targetY = event.clientY
+      glow.current?.classList.add('is-visible')
+    }
+    const hover = event => {
+      const interactive = event.target.closest('a, button')
+      position.targetScale = interactive ? 1.12 : 1
+      glow.current?.classList.toggle('is-accent', Boolean(interactive?.closest('.primary, .download-app, .whatsapp-action, .contact-dock')))
     }
     const hide = () => glow.current?.classList.remove('is-visible')
+
+    frame = requestAnimationFrame(render)
     window.addEventListener('pointermove', pointer)
+    document.addEventListener('pointerover', hover)
     document.documentElement.addEventListener('mouseleave', hide)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', pointer)
+      document.removeEventListener('pointerover', hover)
       document.documentElement.removeEventListener('mouseleave', hide)
     }
   }, [])
@@ -260,19 +286,29 @@ function App() {
             {projects.map((project, i) => {
               const Icon = project.icon
               return (
-                <motion.article className="project-card" key={project.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }} transition={{ delay: i * .08 }}>
+                <motion.article
+                  className="project-card"
+                  key={project.title}
+                  variants={reveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: .2 }}
+                  transition={{ delay: i * .08 }}
+                  whileHover={{ y: -8, scale: 1.006, transition: { type: 'spring', stiffness: 360, damping: 25, mass: .7 } }}
+                >
                   <div className="project-top"><span>{project.number} / {project.type}</span><ArrowUpRight /></div>
                   <div className="project-icon"><Icon /></div>
-                  <h3>{project.title}</h3><p>{project.copy}</p>
-                  <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
-                  {(project.live || project.github || project.download) && (
+                  <h3>{project.title}</h3>
+                  <p className="project-description">{project.copy}</p>
+                  <div className="project-bottom">
+                    <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                    <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
                     <div className="project-actions">
                       {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live site <ArrowUpRight /></a>}
                       {project.github && <a href={project.github} target="_blank" rel="noreferrer"><Github /> GitHub repo</a>}
                       {project.download && <a className="download-app" href={project.download}>Download app <ArrowDown /></a>}
                     </div>
-                  )}
+                  </div>
                 </motion.article>
               )
             })}

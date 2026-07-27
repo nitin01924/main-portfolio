@@ -142,51 +142,66 @@ function SystemVisual() {
   )
 }
 
-function CursorGlow() {
-  const glow = useRef(null)
+function SpotlightSystem() {
+  const spotlight = useRef(null)
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     if (reducedMotion.matches || !desktopPointer.matches) return undefined
 
-    const position = { x: -100, y: -100, targetX: -100, targetY: -100, scale: 1, targetScale: 1 }
+    const position = { x: -500, y: -500, targetX: -500, targetY: -500, scale: 1, targetScale: 1 }
+    let hoveredCard = null
+    let pointerEvent = null
     let frame
 
     const render = () => {
-      position.x += (position.targetX - position.x) * .16
-      position.y += (position.targetY - position.y) * .16
-      position.scale += (position.targetScale - position.scale) * .14
-      if (glow.current) {
-        glow.current.style.transform = `translate3d(${position.x - 50}px, ${position.y - 50}px, 0) scale(${position.scale})`
+      if (pointerEvent) {
+        const { clientX, clientY, target } = pointerEvent
+        position.targetX = clientX
+        position.targetY = clientY
+
+        const nextCard = target.closest?.('.spotlight-card') || null
+        if (nextCard !== hoveredCard) {
+          hoveredCard?.classList.remove('spotlight-active')
+          nextCard?.classList.add('spotlight-active')
+          hoveredCard = nextCard
+        }
+        if (hoveredCard) {
+          const bounds = hoveredCard.getBoundingClientRect()
+          hoveredCard.style.setProperty('--mouse-x', `${clientX - bounds.left}px`)
+          hoveredCard.style.setProperty('--mouse-y', `${clientY - bounds.top}px`)
+        }
+
+        const interactive = target.closest?.('a, button')
+        position.targetScale = interactive ? 1.06 : 1
+        spotlight.current?.classList.toggle('is-accent', Boolean(interactive?.closest('.primary, .download-app, .whatsapp-action, .contact-dock')))
+        spotlight.current?.classList.add('is-visible')
+        pointerEvent = null
+      }
+
+      position.x += (position.targetX - position.x) * .14
+      position.y += (position.targetY - position.y) * .14
+      position.scale += (position.targetScale - position.scale) * .12
+      if (spotlight.current) {
+        spotlight.current.style.transform = `translate3d(${position.x - 250}px, ${position.y - 250}px, 0) scale(${position.scale})`
       }
       frame = requestAnimationFrame(render)
     }
     const pointer = event => {
-      position.targetX = event.clientX
-      position.targetY = event.clientY
-      glow.current?.classList.add('is-visible')
+      pointerEvent = event
     }
-    const hover = event => {
-      const interactive = event.target.closest('a, button')
-      position.targetScale = interactive ? 1.12 : 1
-      glow.current?.classList.toggle('is-accent', Boolean(interactive?.closest('.primary, .download-app, .whatsapp-action, .contact-dock')))
-    }
-    const hide = () => glow.current?.classList.remove('is-visible')
 
     frame = requestAnimationFrame(render)
     window.addEventListener('pointermove', pointer)
-    document.addEventListener('pointerover', hover)
-    document.documentElement.addEventListener('mouseleave', hide)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', pointer)
-      document.removeEventListener('pointerover', hover)
-      document.documentElement.removeEventListener('mouseleave', hide)
+      hoveredCard?.classList.remove('spotlight-active')
     }
   }, [])
 
-  return <div ref={glow} className="cursor-glow" aria-hidden="true" />
+  return <div ref={spotlight} className="global-spotlight" aria-hidden="true" />
 }
 
 function ContactDock() {
@@ -209,7 +224,7 @@ function ContactDock() {
       <AnimatePresence>
         {active && (
           <motion.div className="contact-modal-backdrop" onClick={() => setActive(null)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onClick={event => event.stopPropagation()} initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 15, scale: .97 }}>
+            <motion.div className="contact-modal spotlight-card" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onClick={event => event.stopPropagation()} initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 15, scale: .97 }}>
               <button className="modal-close" onClick={() => setActive(null)} aria-label="Close popup"><X /></button>
               <span className={`modal-icon ${active}`} >{active === 'whatsapp' ? <MessageCircle /> : <Mail />}</span>
               <span className="eyebrow">Quick contact</span>
@@ -253,7 +268,7 @@ function App() {
 
   return (
     <div id="top">
-      <CursorGlow />
+      <SpotlightSystem />
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
       <Header />
       <main>
@@ -287,14 +302,14 @@ function App() {
               const Icon = project.icon
               return (
                 <motion.article
-                  className="project-card"
+                  className="project-card spotlight-card"
                   key={project.title}
                   variants={reveal}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, amount: .2 }}
                   transition={{ delay: i * .08 }}
-                  whileHover={{ y: -8, scale: 1.006, transition: { type: 'spring', stiffness: 360, damping: 25, mass: .7 } }}
+                  whileHover={{ y: -6, scale: 1.004, transition: { type: 'spring', stiffness: 360, damping: 25, mass: .7 } }}
                 >
                   <div className="project-top"><span>{project.number} / {project.type}</span><ArrowUpRight /></div>
                   <div className="project-icon"><Icon /></div>
@@ -321,7 +336,7 @@ function App() {
             {capabilities.map((item, i) => {
               const Icon = item.icon
               return (
-                <motion.article key={item.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .35 }} transition={{ delay: (i % 3) * .06 }}>
+                <motion.article className="spotlight-card" key={item.title} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .35 }} transition={{ delay: (i % 3) * .06 }} whileHover={{ y: -6, transition: { type: 'spring', stiffness: 360, damping: 26 } }}>
                   <span className="cap-number">0{i + 1}</span><Icon />
                   <h3>{item.title}</h3><p>{item.text}</p>
                 </motion.article>
@@ -331,7 +346,7 @@ function App() {
         </section>
 
         <section className="section about" id="about">
-          <div className="about-card">
+          <div className="about-card spotlight-card">
             <motion.div className="about-copy" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <span className="eyebrow">How I work</span>
               <h2>Clarity first.<br /><span>Then code.</span></h2>
@@ -348,7 +363,7 @@ function App() {
         </section>
 
         <section className="contact" id="contact">
-          <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+          <motion.div className="contact-inner spotlight-card" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
             <span className="eyebrow">Let’s build something reliable</span>
             <h2>Have a problem worth<br /><em>solving?</em></h2>
             <p>I’m open to backend and full-stack opportunities, thoughtful products, and ambitious engineering conversations.</p>

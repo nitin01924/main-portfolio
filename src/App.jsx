@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Analytics } from "@vercel/analytics/next";
+// import { Analytics } from "@vercel/analytics/next";
 import Lenis from "lenis";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -9,6 +9,7 @@ import {
   Check,
   Code2,
   Database,
+  Download,
   Copy,
   Github,
   Layers3,
@@ -24,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import profilePicture from "../images/profile-picture.jpeg";
+import resumePdf from "../NITIN_RESUME.pdf";
 
 const contact = {
   email: "nitin981275@gmail.com",
@@ -72,7 +74,7 @@ const projects = [
     number: "03",
     title: "Sync Sound",
     type: "Product direction · AI-assisted build",
-    copy: "A synchronized audio experience shaped through product planning, feature definition, architecture decisions, testing, and iterative improvement.",
+    copy: "Experimental Android application exploring synchronized audio streaming over local networks with session management, real-time networking, and low-latency playback architecture.",
     tags: ["Product", "Architecture", "Testing", "AI-assisted"],
     metric: "< 80ms",
     metricLabel: "sync latency",
@@ -139,6 +141,8 @@ const tools = [
   "Vite",
 ];
 
+const navigationLinks = ["work", "expertise", "about"];
+
 const reveal = {
   hidden: { opacity: 0, y: 24 },
   visible: {
@@ -150,7 +154,25 @@ const reveal = {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = ["work", "expertise", "about"];
+  const [activeSection, setActiveSection] = useState("top");
+
+  useEffect(() => {
+    const sections = ["top", ...navigationLinks, "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-28% 0px -58% 0px", threshold: [0, 0.15, 0.35] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header className="header">
       <a className="brand" href="#top" aria-label="Nitin Kumar, home">
@@ -158,8 +180,13 @@ function Header() {
         <i />
       </a>
       <nav className="desktop-nav" aria-label="Primary navigation">
-        {links.map((link) => (
-          <a key={link} href={`#${link}`}>
+        {navigationLinks.map((link) => (
+          <a
+            className={activeSection === link ? "active" : ""}
+            key={link}
+            href={`#${link}`}
+            aria-current={activeSection === link ? "page" : undefined}
+          >
             {link}
           </a>
         ))}
@@ -186,7 +213,7 @@ function Header() {
             <button onClick={() => setOpen(false)} aria-label="Close menu">
               <X />
             </button>
-            {links.map((link) => (
+            {navigationLinks.map((link) => (
               <a key={link} href={`#${link}`} onClick={() => setOpen(false)}>
                 {link}
               </a>
@@ -436,18 +463,64 @@ function SectionHead({ eyebrow, title, copy }) {
   return (
     <motion.div
       className="section-head"
-      variants={reveal}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.4 }}
+      variants={{ visible: { transition: { staggerChildren: 0.09 } } }}
     >
-      <span className="eyebrow">{eyebrow}</span>
-      <div>
+      <motion.span className="eyebrow" variants={reveal}>
+        {eyebrow}
+        <motion.i
+          className="section-head-accent"
+          variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1 } }}
+        />
+      </motion.span>
+      <motion.div variants={reveal}>
         <h2>{title}</h2>
         {copy && <p>{copy}</p>}
-      </div>
+      </motion.div>
     </motion.div>
   );
+}
+
+function AnimatedMetric({ value }) {
+  const metricRef = useRef(null);
+
+  useEffect(() => {
+    const node = metricRef.current;
+    const match = value.match(/(\d+(?:\.\d+)?)/);
+    if (!node || !match) return undefined;
+
+    const target = Number(match[1]);
+    const decimals = match[1].includes(".") ? match[1].split(".")[1].length : 0;
+    const prefix = value.slice(0, match.index);
+    const suffix = value.slice(match.index + match[1].length);
+    const start = prefix.includes("<") ? 200 : 0;
+    let frame;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const startedAt = performance.now();
+        const animate = (time) => {
+          const progress = Math.min((time - startedAt) / 900, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = start + (target - start) * eased;
+          node.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+          if (progress < 1) frame = requestAnimationFrame(animate);
+        };
+        frame = requestAnimationFrame(animate);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return <strong ref={metricRef}>{value}</strong>;
 }
 
 function App() {
@@ -492,13 +565,19 @@ function App() {
               behind <em>great products.</em>
             </motion.h1>
             <motion.p variants={reveal}>
-              Secure backend systems, scalable REST APIs, and production-ready
-              web applications—built with clean architecture and a product-first
-              mindset.
+              I build secure backend systems, scalable REST APIs, and full-stack applications with React, Node.js, Express, and MongoDB.
             </motion.p>
             <motion.div className="hero-actions" variants={reveal}>
               <a className="button primary" href="#work">
                 Explore my work <ArrowDown />
+              </a>
+              <a
+                className="button secondary resume-button"
+                href={resumePdf}
+                download="Nitin_Kumar_Resume.pdf"
+                aria-label="Download Nitin Kumar's resume as a PDF"
+              >
+                Download resume <Download />
               </a>
               <a className="button secondary" href="#contact">
                 Start a conversation <ArrowUpRight />
@@ -514,6 +593,12 @@ function App() {
                 </span>
               </div>
               <div>
+                <b>10+</b>
+                <span>
+                  Total products
+                </span>
+              </div>
+              <div className="technologies-metric">
                 <b>10+</b>
                 <span>
                   Technologies
@@ -570,8 +655,8 @@ function App() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: i * 0.08 }}
                   whileHover={{
-                    y: -6,
-                    scale: 1.004,
+                    y: -8,
+                    scale: 1.01,
                     transition: {
                       type: "spring",
                       stiffness: 360,
@@ -592,13 +677,14 @@ function App() {
                   <h3>{project.title}</h3>
                   <p className="project-description">{project.copy}</p>
                   <div className="project-bottom">
+                    <span className="stack-label">Tech stack</span>
                     <div className="project-tags">
                       {project.tags.map((tag) => (
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
                     <div className="project-metric">
-                      <strong>{project.metric}</strong>
+                      <AnimatedMetric value={project.metric} />
                       <span>{project.metricLabel}</span>
                     </div>
                     <div className="project-actions">
@@ -740,10 +826,7 @@ function App() {
               <br />
               <em>solving?</em>
             </h2>
-            <p>
-              I’m open to backend and full-stack opportunities, thoughtful
-              products, and ambitious engineering conversations.
-            </p>
+            <p>BCA graduated & focused on backend engineering and interactive web applications. I enjoy designing scalable systems and building products that solve practical problems.</p>
             <button
               className="button primary contact-button"
               onClick={() =>
@@ -780,7 +863,7 @@ function App() {
         <p>© {new Date().getFullYear()} Nitin Kumar. Built with intent.</p>
       </footer>
       <ContactDock />
-      <Analytics />
+      {/* <Analytics /> */}
     </div>
   );
 }

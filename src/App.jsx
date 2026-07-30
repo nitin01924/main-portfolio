@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-// import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import Lenis from "lenis";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -863,7 +863,7 @@ function App() {
         <p>© {new Date().getFullYear()} Nitin Kumar. Built with intent.</p>
       </footer>
       <ContactDock />
-      {/* <Analytics /> */}
+       <Analytics /> 
     </div>
   );
 }

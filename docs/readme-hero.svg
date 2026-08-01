@@ -1,0 +1,118 @@
+<svg width="1200" height="460" viewBox="0 0 1200 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+  <title id="title">Nitin Kumar — Backend Developer Portfolio</title>
+  <desc id="description">A visual system diagram connecting a React client to an API, authentication, and database.</desc>
+  <defs>
+    <linearGradient id="background" x1="70" y1="18" x2="1100" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1627"/>
+      <stop offset="0.52" stop-color="#070B12"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="headline" x1="85" y1="111" x2="645" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="line" x1="775" y1="82" x2="1107" y2="383" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(912 224) rotate(90) scale(218)">
+      <stop stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#94A3B8" stroke-opacity="0.065"/>
+    </pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="blue-shadow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#3B82F6" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="458" rx="24" fill="url(#background)" stroke="#1E293B" stroke-width="2"/>
+  <rect x="1" y="1" width="1198" height="458" rx="24" fill="url(#grid)"/>
+  <circle cx="912" cy="224" r="218" fill="url(#glow)"/>
+
+  <g opacity="0.7">
+    <circle cx="31" cy="31" r="5" fill="#EF4444"/>
+    <circle cx="51" cy="31" r="5" fill="#F59E0B"/>
+    <circle cx="71" cy="31" r="5" fill="#22C55E"/>
+    <path d="M93 31H267" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <g transform="translate(84 90)">
+      <rect width="168" height="30" rx="15" fill="#3B82F6" fill-opacity="0.1" stroke="#3B82F6" stroke-opacity="0.38"/>
+      <circle cx="17" cy="15" r="4" fill="#60A5FA"/>
+      <text x="30" y="20" fill="#BFDBFE" font-size="11" font-weight="700" letter-spacing="1.5">BACKEND DEVELOPER</text>
+    </g>
+
+    <text x="82" y="183" fill="url(#headline)" font-size="61" font-weight="750" letter-spacing="-3.5">NITIN KUMAR</text>
+    <text x="84" y="228" fill="#64748B" font-size="22" font-weight="500" letter-spacing="0.3">Building the systems behind great products.</text>
+
+    <g transform="translate(84 273)">
+      <rect width="498" height="72" rx="12" fill="#0B111C" fill-opacity="0.88" stroke="#263449"/>
+      <path d="M22 19V53" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+      <text x="43" y="31" fill="#94A3B8" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">secure APIs  ·  scalable services</text>
+      <text x="43" y="52" fill="#60A5FA" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">React  +  Node.js  +  MongoDB</text>
+    </g>
+
+    <g transform="translate(84 380)">
+      <circle cx="7" cy="7" r="7" fill="#22C55E" fill-opacity="0.16"/>
+      <circle cx="7" cy="7" r="3" fill="#22C55E"/>
+      <text x="23" y="12" fill="#94A3B8" font-size="12" letter-spacing="0.8">AVAILABLE FOR OPPORTUNITIES</text>
+    </g>
+  </g>
+
+  <g stroke="url(#line)" stroke-width="1.5" stroke-dasharray="5 7">
+    <path d="M872 225L744 134"/>
+    <path d="M872 225L1037 119"/>
+    <path d="M872 225L1055 329"/>
+    <path d="M872 225L745 341"/>
+  </g>
+  <circle cx="872" cy="225" r="112" stroke="#60A5FA" stroke-opacity="0.12"/>
+  <circle cx="872" cy="225" r="155" stroke="#60A5FA" stroke-opacity="0.08" stroke-dasharray="4 9"/>
+
+  <g filter="url(#blue-shadow)">
+    <rect x="820" y="173" width="104" height="104" rx="20" fill="#101827" stroke="#3B82F6" stroke-width="2"/>
+    <path d="M851 213H893M851 225H885M851 237H878" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+    <text x="872" y="258" text-anchor="middle" fill="#BFDBFE" font-size="10" font-weight="700" font-family="Inter, ui-sans-serif, system-ui" letter-spacing="1.8">API</text>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Inter, ui-sans-serif, system-ui">
+    <g transform="translate(691 90)">
+      <rect width="106" height="86" rx="15" fill="#0E1522" stroke="#273449"/>
+      <path d="M33 31L53 20L73 31V53L53 64L33 53V31Z" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M53 20V42M33 31L53 42L73 31" stroke="#94A3B8" stroke-width="2"/>
+      <text x="53" y="76" text-anchor="middle" fill="#64748B" font-size="9" font-weight="700" letter-spacing="1.2">CLIENT</text>
+    </g>
+    <g transform="translate(985 76)">
+      <rect width="106" height="86" rx="15" fill="#0E1522" stroke="#273449"/>
+      <path d="M39 31V24C39 17 45 12 53 12C61 12 67 17 67 24V31" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="32" y="30" width="42" height="31" rx="7" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="53" cy="44" r="4" fill="#60A5FA"/>
+      <path d="M53 48V54" stroke="#60A5FA" stroke-width="2"/>
+      <text x="53" y="76" text-anchor="middle" fill="#64748B" font-size="9" font-weight="700" letter-spacing="1.2">AUTH</text>
+    </g>
+    <g transform="translate(1002 287)">
+      <rect width="106" height="86" rx="15" fill="#0E1522" stroke="#273449"/>
+      <ellipse cx="53" cy="24" rx="22" ry="9" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M31 24V51C31 56 41 60 53 60C65 60 75 56 75 51V24M31 38C31 43 41 47 53 47C65 47 75 43 75 38" stroke="#94A3B8" stroke-width="2"/>
+      <text x="53" y="76" text-anchor="middle" fill="#64748B" font-size="9" font-weight="700" letter-spacing="1.2">DATABASE</text>
+    </g>
+    <g transform="translate(692 299)">
+      <rect width="106" height="86" rx="15" fill="#0E1522" stroke="#273449"/>
+      <path d="M35 46L45 56L71 29" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M53 13L76 23V40C76 55 67 65 53 70C39 65 30 55 30 40V23L53 13Z" stroke="#94A3B8" stroke-width="2"/>
+      <text x="53" y="81" text-anchor="middle" fill="#64748B" font-size="9" font-weight="700" letter-spacing="1.2">SECURITY</text>
+    </g>
+  </g>
+
+  <g fill="#60A5FA">
+    <circle cx="803" cy="176" r="4"/>
+    <circle cx="963" cy="167" r="4"/>
+    <circle cx="975" cy="283" r="4"/>
+    <circle cx="805" cy="283" r="4"/>
+  </g>
+</svg>

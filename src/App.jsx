@@ -91,6 +91,9 @@ const projects = [
     tags: ["UX direction", "QA", "Iteration", "AI-assisted"],
     metric: "12+",
     metricLabel: "document tools",
+    github: "https://github.com/nitin01924/edit-pdf",
+    download:
+      "https://github.com/nitin01924/edit-pdf/releases/download/V1.0.0/app-profile.apk",
     icon: Layers3,
   },
 ];

@@ -24,7 +24,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import profilePicture from "../images/profile-picture.jpeg";
+import profilePicture from "../images/profile-picture.jpg";
 import resumePdf from "../NITIN_RESUME.pdf";
 
 const contact = {

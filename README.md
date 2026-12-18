@@ -28,7 +28,7 @@
 <table>
   <tr>
     <td width="210" align="center">
-      <img src="./images/profile-picture.jpeg" width="160" alt="Nitin Kumar" />
+      <img src="./images/profile-picture.jpg" width="160" alt="Nitin Kumar" />
     </td>
     <td>
       <h3>Nitin Kumar</h3>
@@ -184,7 +184,7 @@ main-portfolio/
 ├── docs/
 │   └── readme-hero.svg       # README artwork
 ├── images/
-│   └── profile-picture.jpeg  # Personal brand image
+│   └── profile-picture.jpg   # Personal brand image
 ├── public/                   # Favicons and web manifest
 ├── src/
 │   ├── App.jsx               # Content, sections, and interactions
